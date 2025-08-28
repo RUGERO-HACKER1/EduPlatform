@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Provider Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page provider-dashboard">
+    <!-- Header -->
+    <header class="header provider-header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPlatform</span>
+                <span class="portal-badge">Provider</span>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="provider-dashboard.html" class="nav-link active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-book"></i>
+                <span>My Courses</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Earnings</span>
+            </a>
+            <a href="messaging.html" class="nav-link">
+                <i class="fas fa-envelope"></i>
+                <span>Messages</span>
+                <span id="messageCount" style="background: #ef4444; color: white; border-radius: 50%; width: 18px; height: 18px; display: none; align-items: center; justify-content: center; font-size: 0.7rem; margin-left: auto;"></span>
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search students, courses...">
+            </div>
+            <div class="notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">5</span>
+            </div>
+            <div class="profile-dropdown">
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Profile">
+                </div>
+                <div class="dropdown-content">
+                    <a href="#"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section provider-welcome">
+            <div class="welcome-content">
+                <h1>Welcome back, Dr. Sarah! 👨‍🏫</h1>
+                <p>You have 3 active courses and 245 enrolled students. Keep up the great work!</p>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Active Courses</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">245</span>
+                        <span class="stat-label">Total Students</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">$2,450</span>
+                        <span class="stat-label">This Month</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-cards">
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Create New Course</h3>
+                    <p>Start building your next course</p>
+                    <button class="action-btn">Create Course</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Upload Content</h3>
+                    <p>Add videos, documents, and materials</p>
+                    <button class="action-btn">Upload Files</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Create Assignment</h3>
+                    <p>Design assessments for your students</p>
+                    <button class="action-btn">New Assignment</button>
+                </div>
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3>Go Live</h3>
+                    <p>Start a live teaching session</p>
+                    <button class="action-btn live-btn">Start Live Session</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Performance -->
+        <section class="course-performance">
+            <h2>Course Performance</h2>
+            <div class="performance-grid">
+                <div class="performance-card">
+                    <div class="course-header">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=80&h=60&fit=crop" alt="Course">
+                        <div class="course-info">
+                            <h3>Advanced JavaScript</h3>
+                            <p>85 enrolled students</p>
+                        </div>
+                        <div class="course-status active">Active</div>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Completion Rate</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 78%"></div>
+                            </div>
+                            <span class="metric-value">78%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Average Rating</span>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="metric-value">4.8</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-secondary">View Details</button>
+                        <button class="btn-primary">Edit Course</button>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <div class="course-header">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=80&h=60&fit=crop" alt="Course">
+                        <div class="course-info">
+                            <h3>Python for Data Science</h3>
+                            <p>120 enrolled students</p>
+                        </div>
+                        <div class="course-status active">Active</div>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Completion Rate</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="metric-value">65%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Average Rating</span>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="metric-value">4.9</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-secondary">View Details</button>
+                        <button class="btn-primary">Edit Course</button>
+                    </div>
+                </div>
+
+                <div class="performance-card">
+                    <div class="course-header">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=80&h=60&fit=crop" alt="Course">
+                        <div class="course-info">
+                            <h3>UI/UX Design Fundamentals</h3>
+                            <p>40 enrolled students</p>
+                        </div>
+                        <div class="course-status draft">Draft</div>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Content Progress</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 45%"></div>
+                            </div>
+                            <span class="metric-value">45%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Expected Launch</span>
+                            <span class="metric-value">Next Week</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-secondary">Continue Editing</button>
+                        <button class="btn-primary">Publish Course</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity & Analytics -->
+        <div class="dashboard-grid">
+            <section class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>New student enrolled</h4>
+                            <p>John Smith joined "Advanced JavaScript"</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Course rated</h4>
+                            <p>Python for Data Science - 5 stars</p>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>New question posted</h4>
+                            <p>Student asked about async functions</p>
+                            <span class="activity-time">6 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Certificate issued</h4>
+                            <p>Maria completed UI/UX Fundamentals</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="analytics-summary">
+                <h2>Analytics Summary</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h4>Monthly Revenue</h4>
+                            <span class="trend positive">+12%</span>
+                        </div>
+                        <div class="analytics-value">$2,450</div>
+                        <div class="analytics-chart">
+                            <div class="chart-bar" style="height: 60%"></div>
+                            <div class="chart-bar" style="height: 80%"></div>
+                            <div class="chart-bar" style="height: 45%"></div>
+                            <div class="chart-bar" style="height: 90%"></div>
+                            <div class="chart-bar" style="height: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h4>New Enrollments</h4>
+                            <span class="trend positive">+8%</span>
+                        </div>
+                        <div class="analytics-value">34</div>
+                        <div class="analytics-chart">
+                            <div class="chart-bar" style="height: 40%"></div>
+                            <div class="chart-bar" style="height: 70%"></div>
+                            <div class="chart-bar" style="height: 55%"></div>
+                            <div class="chart-bar" style="height: 85%"></div>
+                            <div class="chart-bar" style="height: 95%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h4>Course Completion</h4>
+                            <span class="trend negative">-3%</span>
+                        </div>
+                        <div class="analytics-value">72%</div>
+                        <div class="analytics-chart">
+                            <div class="chart-bar" style="height: 85%"></div>
+                            <div class="chart-bar" style="height: 90%"></div>
+                            <div class="chart-bar" style="height: 75%"></div>
+                            <div class="chart-bar" style="height: 80%"></div>
+                            <div class="chart-bar" style="height: 72%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>EduBot Assistant</h4>
+                <span class="chatbot-status">Online</span>
+            </div>
+            <button class="chatbot-minimize" onclick="toggleChatbot()">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>👨‍🏫 Hello Dr. Sarah! I can assist you with:</p>
+                    <ul>
+                        <li>Course creation and management</li>
+                        <li>Student engagement strategies</li>
+                        <li>Analytics and performance insights</li>
+                        <li>Revenue optimization tips</li>
+                        <li>Technical support</li>
+                    </ul>
+                    <p>How can I help you teach better today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickMessage('How to improve course engagement?')">
+                Engagement Tips
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('Analyze my course performance')">
+                Performance Analysis
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('How to increase earnings?')">
+                Increase Earnings
+            </button>
+        </div>
+
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask about teaching..." onkeypress="handleChatKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script>
+        // Sample data for provider dashboard
+        const sampleCourses = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals",
+                students: 45,
+                revenue: 2250,
+                rating: 4.8,
+                status: "active",
+                lessons: 12,
+                created: "2024-01-15"
+            },
+            {
+                id: 2,
+                title: "Web Design Mastery",
+                students: 32,
+                revenue: 1920,
+                rating: 4.6,
+                status: "active",
+                lessons: 8,
+                created: "2024-02-01"
+            },
+            {
+                id: 3,
+                title: "Python for Data Science",
+                students: 28,
+                revenue: 1680,
+                rating: 4.9,
+                status: "draft",
+                lessons: 15,
+                created: "2024-02-20"
+            }
+        ];
+
+        const sampleStudents = [
+            {
+                id: 1,
+                name: "Alice Johnson",
+                email: "alice@example.com",
+                courses: ["JavaScript Fundamentals", "Web Design Mastery"],
+                progress: 75,
+                joinDate: "2024-01-20"
+            },
+            {
+                id: 2,
+                name: "Bob Smith",
+                email: "bob@example.com",
+                courses: ["JavaScript Fundamentals"],
+                progress: 45,
+                joinDate: "2024-02-05"
+            },
+            {
+                id: 3,
+                name: "Carol Davis",
+                email: "carol@example.com",
+                courses: ["Web Design Mastery", "Python for Data Science"],
+                progress: 90,
+                joinDate: "2024-01-10"
+            }
+        ];
+
+        const sampleAnalytics = {
+            totalRevenue: 5850,
+            totalStudents: 105,
+            totalCourses: 3,
+            avgRating: 4.8,
+            monthlyGrowth: 15,
+            completionRate: 78
+        };
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!auth.isLoggedIn || auth.getUserRole() !== 'provider') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            loadUserData();
+            updateDashboardStats();
+            loadRecentCourses();
+            setupNavigation();
+            loadMessageCount();
+        });
+
+        function loadUserData() {
+            const userData = auth.getCurrentUser();
+            if (userData) {
+                // Update user name in header if there's a user name element
+                const userNameElements = document.querySelectorAll('.user-name, #userName');
+                userNameElements.forEach(el => {
+                    if (el) el.textContent = userData.firstName + ' ' + userData.lastName || 'Provider';
+                });
+            }
+        }
+
+        function loadMessageCount() {
+            const currentUser = auth.getCurrentUser();
+            if (currentUser) {
+                const messages = dataManager.getMessages(currentUser.id);
+                const unreadCount = messages.filter(msg => !msg.read && msg.receiverId === currentUser.id).length;
+
+                const messageCountElement = document.getElementById('messageCount');
+                if (unreadCount > 0) {
+                    messageCountElement.textContent = unreadCount;
+                    messageCountElement.style.display = 'flex';
+                } else {
+                    messageCountElement.style.display = 'none';
+                }
+            }
+        }
+
+        function updateDashboardStats() {
+            const currentUser = auth.getCurrentUser();
+            if (currentUser) {
+                const analytics = dataManager.getTeacherAnalytics(currentUser.id);
+
+                // Update stats cards with real data
+                const statsElements = {
+                    totalStudents: document.querySelector('[data-stat="students"]'),
+                    totalRevenue: document.querySelector('[data-stat="revenue"]'),
+                    totalCourses: document.querySelector('[data-stat="courses"]'),
+                    avgRating: document.querySelector('[data-stat="rating"]')
+                };
+
+                if (statsElements.totalStudents) {
+                    statsElements.totalStudents.textContent = analytics.totalStudents;
+                }
+                if (statsElements.totalRevenue) {
+                    statsElements.totalRevenue.textContent = '$' + analytics.totalRevenue.toLocaleString();
+                }
+                if (statsElements.totalCourses) {
+                    statsElements.totalCourses.textContent = analytics.totalCourses;
+                }
+                if (statsElements.avgRating) {
+                    statsElements.avgRating.textContent = analytics.averageRating;
+                }
+            }
+        }
+
+        function loadRecentCourses() {
+            const coursesContainer = document.querySelector('.courses-grid, .recent-courses');
+            const currentUser = auth.getCurrentUser();
+
+            if (coursesContainer && currentUser) {
+                coursesContainer.innerHTML = '';
+
+                const teacherCourses = dataManager.getCourses().filter(course => course.instructorId === currentUser.id);
+
+                if (teacherCourses.length === 0) {
+                    coursesContainer.innerHTML = `
+                        <div style="text-align: center; padding: 3rem; grid-column: 1 / -1;">
+                            <i class="fas fa-book-open" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                            <h3>No Courses Yet</h3>
+                            <p style="color: #666; margin-bottom: 2rem;">Create your first course to start teaching!</p>
+                            <button class="btn btn-primary" onclick="createNewCourse()">
+                                <i class="fas fa-plus"></i> Create Your First Course
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                teacherCourses.forEach(course => {
+                    const revenue = course.price * course.enrolledStudents.length;
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'course-card';
+                    courseCard.innerHTML = `
+                        <div class="course-header">
+                            <h3>${course.title}</h3>
+                            <span class="course-status ${course.status}">${course.status}</span>
+                        </div>
+                        <div class="course-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span>${course.enrolledStudents.length} students</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>${course.rating}</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>$${revenue}</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary" onclick="editCourse('${course.id}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewCourseAnalytics('${course.id}')">
+                                <i class="fas fa-chart-bar"></i> Analytics
+                            </button>
+                        </div>
+                    `;
+                    coursesContainer.appendChild(courseCard);
+                });
+            }
+        }
+
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link, .header-nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Remove active class from all links
+                    navLinks.forEach(l => l.classList.remove('active'));
+
+                    // Add active class to clicked link
+                    this.classList.add('active');
+
+                    // Get the section name from the link text or data attribute
+                    const sectionName = this.textContent.trim().toLowerCase().replace(/\s+/g, '-');
+                    showSection(sectionName);
+                });
+            });
+        }
+
+        function showSection(sectionName) {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            if (!mainContent) return;
+
+            switch(sectionName) {
+                case 'dashboard':
+                    showDashboard();
+                    break;
+                case 'my-courses':
+                    showMyCourses();
+                    break;
+                case 'students':
+                    showStudents();
+                    break;
+                case 'analytics':
+                    showAnalytics();
+                    break;
+                case 'earnings':
+                    showEarnings();
+                    break;
+                default:
+                    showDashboard();
+            }
+        }
+
+        function showDashboard() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your courses.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon students">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${sampleAnalytics.totalStudents}</h3>
+                            <p>Total Students</p>
+                            <span class="stat-change positive">+${sampleAnalytics.monthlyGrowth}% this month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>$${sampleAnalytics.totalRevenue.toLocaleString()}</h3>
+                            <p>Total Revenue</p>
+                            <span class="stat-change positive">+12% this month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon courses">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${sampleAnalytics.totalCourses}</h3>
+                            <p>Active Courses</p>
+                            <span class="stat-change neutral">No change</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon rating">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${sampleAnalytics.avgRating}</h3>
+                            <p>Average Rating</p>
+                            <span class="stat-change positive">+0.2 this month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Recent Courses</h2>
+                            <button class="btn btn-primary" onclick="createNewCourse()">
+                                <i class="fas fa-plus"></i> Create Course
+                            </button>
+                        </div>
+                        <div class="courses-grid" id="recentCourses">
+                            <!-- Courses will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add styles for the dashboard
+            addDashboardStyles();
+            loadRecentCourses();
+        }
+
+        function showMyCourses() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>My Courses</h1>
+                    <p>Manage and track your course performance</p>
+                    <button class="btn btn-primary" onclick="createNewCourse()" style="margin-top: 1rem;">
+                        <i class="fas fa-plus"></i> Create New Course
+                    </button>
+                </div>
+
+                <div class="courses-management">
+                    <div class="courses-grid" id="allCourses">
+                        <!-- All courses will be loaded here -->
+                    </div>
+                </div>
+            `;
+
+            loadAllCourses();
+        }
+
+        function showStudents() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>Students</h1>
+                    <p>Manage your students and track their progress</p>
+                </div>
+
+                <div class="students-section">
+                    <div class="students-grid" id="studentsGrid">
+                        <!-- Students will be loaded here -->
+                    </div>
+                </div>
+            `;
+
+            loadStudents();
+        }
+
+        function showAnalytics() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>Analytics</h1>
+                    <p>Detailed insights into your course performance</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Course Performance</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; color: #06b6d4;"></i>
+                            <p>Course completion rates and student engagement metrics</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-bar" style="font-size: 3rem; color: #10b981;"></i>
+                            <p>Monthly revenue and growth patterns</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Student Feedback</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-star" style="font-size: 3rem; color: #f59e0b;"></i>
+                            <p>Ratings and reviews from your students</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showEarnings() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>Earnings</h1>
+                    <p>Track your revenue and payout information</p>
+                </div>
+
+                <div class="earnings-overview">
+                    <div class="earnings-card">
+                        <h3>Total Earnings</h3>
+                        <div class="earnings-amount">$${sampleAnalytics.totalRevenue.toLocaleString()}</div>
+                        <p>All time earnings from your courses</p>
+                    </div>
+
+                    <div class="earnings-card">
+                        <h3>This Month</h3>
+                        <div class="earnings-amount">$1,250</div>
+                        <p>Current month earnings</p>
+                    </div>
+
+                    <div class="earnings-card">
+                        <h3>Pending Payout</h3>
+                        <div class="earnings-amount">$850</div>
+                        <p>Ready for withdrawal</p>
+                    </div>
+                </div>
+
+                <div class="payout-section">
+                    <h3>Recent Transactions</h3>
+                    <div class="transactions-list">
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <h4>Course Sales - JavaScript Fundamentals</h4>
+                                <p>March 15, 2024</p>
+                            </div>
+                            <div class="transaction-amount">+$450</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <h4>Course Sales - Web Design Mastery</h4>
+                                <p>March 12, 2024</p>
+                            </div>
+                            <div class="transaction-amount">+$320</div>
+                        </div>
+                        <div class="transaction-item">
+                            <div class="transaction-info">
+                                <h4>Payout to Bank Account</h4>
+                                <p>March 1, 2024</p>
+                            </div>
+                            <div class="transaction-amount">-$1,200</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadAllCourses() {
+            const coursesContainer = document.getElementById('allCourses');
+            if (coursesContainer) {
+                coursesContainer.innerHTML = '';
+
+                sampleCourses.forEach(course => {
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'course-card detailed';
+                    courseCard.innerHTML = `
+                        <div class="course-header">
+                            <h3>${course.title}</h3>
+                            <span class="course-status ${course.status}">${course.status}</span>
+                        </div>
+                        <div class="course-details">
+                            <p><strong>Students:</strong> ${course.students}</p>
+                            <p><strong>Lessons:</strong> ${course.lessons}</p>
+                            <p><strong>Rating:</strong> ${course.rating}/5</p>
+                            <p><strong>Revenue:</strong> $${course.revenue}</p>
+                            <p><strong>Created:</strong> ${new Date(course.created).toLocaleDateString()}</p>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-primary" onclick="editCourse(${course.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewCourseAnalytics(${course.id})">
+                                <i class="fas fa-chart-bar"></i> Analytics
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteCourse(${course.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `;
+                    coursesContainer.appendChild(courseCard);
+                });
+            }
+        }
+
+        function loadStudents() {
+            const studentsContainer = document.getElementById('studentsGrid');
+            if (studentsContainer) {
+                studentsContainer.innerHTML = '';
+
+                sampleStudents.forEach(student => {
+                    const studentCard = document.createElement('div');
+                    studentCard.className = 'student-card';
+                    studentCard.innerHTML = `
+                        <div class="student-header">
+                            <div class="student-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="student-info">
+                                <h4>${student.name}</h4>
+                                <p>${student.email}</p>
+                            </div>
+                        </div>
+                        <div class="student-details">
+                            <p><strong>Courses:</strong> ${student.courses.length}</p>
+                            <p><strong>Progress:</strong> ${student.progress}%</p>
+                            <p><strong>Joined:</strong> ${new Date(student.joinDate).toLocaleDateString()}</p>
+                        </div>
+                        <div class="student-courses">
+                            <h5>Enrolled Courses:</h5>
+                            <ul>
+                                ${student.courses.map(course => `<li>${course}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="student-actions">
+                            <button class="btn btn-primary" onclick="messageStudent(${student.id})">
+                                <i class="fas fa-envelope"></i> Message
+                            </button>
+                            <button class="btn btn-secondary" onclick="viewStudentProgress(${student.id})">
+                                <i class="fas fa-chart-line"></i> Progress
+                            </button>
+                        </div>
+                    `;
+                    studentsContainer.appendChild(studentCard);
+                });
+            }
+        }
+
+        function addDashboardStyles() {
+            if (document.getElementById('dashboardStyles')) return;
+
+            const styles = document.createElement('style');
+            styles.id = 'dashboardStyles';
+            styles.textContent = `
+                .stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                    gap: 1.5rem;
+                    margin-bottom: 2rem;
+                }
+
+                .stat-card {
+                    background: white;
+                    padding: 1.5rem;
+                    border-radius: 10px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                }
+
+                .stat-icon {
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    color: white;
+                }
+
+                .stat-icon.students { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+                .stat-icon.revenue { background: linear-gradient(135deg, #10b981, #059669); }
+                .stat-icon.courses { background: linear-gradient(135deg, #f59e0b, #d97706); }
+                .stat-icon.rating { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+                .stat-info h3 {
+                    font-size: 1.8rem;
+                    margin-bottom: 0.25rem;
+                }
+
+                .stat-change {
+                    font-size: 0.8rem;
+                    padding: 0.25rem 0.5rem;
+                    border-radius: 4px;
+                }
+
+                .stat-change.positive {
+                    background: #d1fae5;
+                    color: #065f46;
+                }
+
+                .stat-change.neutral {
+                    background: #f3f4f6;
+                    color: #6b7280;
+                }
+
+                .courses-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 1.5rem;
+                }
+
+                .course-card {
+                    background: white;
+                    border-radius: 10px;
+                    padding: 1.5rem;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                }
+
+                .course-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1rem;
+                }
+
+                .course-status {
+                    padding: 0.25rem 0.75rem;
+                    border-radius: 20px;
+                    font-size: 0.8rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                }
+
+                .course-status.active {
+                    background: #d1fae5;
+                    color: #065f46;
+                }
+
+                .course-status.draft {
+                    background: #fef3c7;
+                    color: #92400e;
+                }
+
+                .course-stats {
+                    display: flex;
+                    gap: 1rem;
+                    margin-bottom: 1rem;
+                }
+
+                .course-stats .stat {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+                    color: #666;
+                }
+
+                .course-actions {
+                    display: flex;
+                    gap: 0.5rem;
+                }
+
+                .btn {
+                    padding: 0.5rem 1rem;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-weight: 600;
+                    text-decoration: none;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    transition: all 0.3s ease;
+                    font-size: 0.9rem;
+                }
+
+                .btn-primary {
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                }
+
+                .btn-secondary {
+                    background: #f3f4f6;
+                    color: #666;
+                }
+
+                .btn-danger {
+                    background: #ef4444;
+                    color: white;
+                }
+
+                .btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                }
+            `;
+            document.head.appendChild(styles);
+        }
+
+        // Action functions
+        function createNewCourse() {
+            const mainContent = document.querySelector('.main-content, .dashboard-content');
+            mainContent.innerHTML = `
+                <div class="dashboard-header">
+                    <h1>Create New Course</h1>
+                    <p>Fill in the details to create your new course</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-content">
+                        <form id="courseForm" style="max-width: 800px; margin: 0 auto;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Title *</label>
+                                    <input type="text" id="courseTitle" required style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Category *</label>
+                                    <select id="courseCategory" required style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                        <option value="">Select Category</option>
+                                        <option value="Programming">Programming</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Data Science">Data Science</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Description *</label>
+                                <textarea id="courseDescription" required style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px; min-height: 100px;" placeholder="Describe what students will learn in this course..."></textarea>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Price ($) *</label>
+                                    <input type="number" id="coursePrice" required min="0" step="0.01" style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Duration *</label>
+                                    <input type="text" id="courseDuration" required placeholder="e.g., 8 weeks" style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                </div>
+                                <div>
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Level *</label>
+                                    <select id="courseLevel" required style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                        <option value="">Select Level</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Course Thumbnail</label>
+                                <select id="courseThumbnail" style="width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                    <option value="💻">💻 Programming</option>
+                                    <option value="🎨">🎨 Design</option>
+                                    <option value="📊">📊 Business</option>
+                                    <option value="📈">📈 Marketing</option>
+                                    <option value="🐍">🐍 Python</option>
+                                    <option value="⚛️">⚛️ React</option>
+                                    <option value="🎯">🎯 General</option>
+                                </select>
+                            </div>
+
+                            <div style="margin-bottom: 2rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Lessons</label>
+                                <div id="lessonsContainer">
+                                    <div class="lesson-item" style="display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center;">
+                                        <input type="text" placeholder="Lesson title" style="flex: 1; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <input type="text" placeholder="Duration (e.g., 30 min)" style="width: 150px; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                                        <button type="button" onclick="removeLesson(this)" style="padding: 0.5rem; background: #ef4444; color: white; border: none; border-radius: 6px;">Remove</button>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addLesson()" style="padding: 0.5rem 1rem; background: #10b981; color: white; border: none; border-radius: 6px; margin-top: 0.5rem;">
+                                    <i class="fas fa-plus"></i> Add Lesson
+                                </button>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                                <button type="button" onclick="showDashboard()" style="padding: 0.75rem 1.5rem; border: 1px solid #d1d5db; background: white; border-radius: 8px; cursor: pointer;">Cancel</button>
+                                <button type="button" onclick="saveCourse()" style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; cursor: pointer;">
+                                    <i class="fas fa-save"></i> Create Course
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addLesson() {
+            const container = document.getElementById('lessonsContainer');
+            const lessonItem = document.createElement('div');
+            lessonItem.className = 'lesson-item';
+            lessonItem.style.cssText = 'display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center;';
+            lessonItem.innerHTML = `
+                <input type="text" placeholder="Lesson title" style="flex: 1; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                <input type="text" placeholder="Duration (e.g., 30 min)" style="width: 150px; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                <button type="button" onclick="removeLesson(this)" style="padding: 0.5rem; background: #ef4444; color: white; border: none; border-radius: 6px;">Remove</button>
+            `;
+            container.appendChild(lessonItem);
+        }
+
+        function removeLesson(button) {
+            button.parentElement.remove();
+        }
+
+        function saveCourse() {
+            const currentUser = auth.getCurrentUser();
+            const courseData = {
+                title: document.getElementById('courseTitle').value,
+                description: document.getElementById('courseDescription').value,
+                category: document.getElementById('courseCategory').value,
+                price: parseFloat(document.getElementById('coursePrice').value),
+                duration: document.getElementById('courseDuration').value,
+                level: document.getElementById('courseLevel').value,
+                thumbnail: document.getElementById('courseThumbnail').value,
+                instructor: `${currentUser.firstName} ${currentUser.lastName}`,
+                instructorId: currentUser.id,
+                enrolledStudents: [],
+                rating: 0,
+                reviews: 0,
+                status: 'active',
+                lessons: []
+            };
+
+            // Collect lessons
+            const lessonItems = document.querySelectorAll('.lesson-item');
+            lessonItems.forEach((item, index) => {
+                const titleInput = item.querySelector('input[placeholder="Lesson title"]');
+                const durationInput = item.querySelector('input[placeholder*="Duration"]');
+
+                if (titleInput.value.trim()) {
+                    courseData.lessons.push({
+                        id: 'lesson_' + (index + 1),
+                        title: titleInput.value.trim(),
+                        duration: durationInput.value.trim() || '30 min',
+                        completed: false
+                    });
+                }
+            });
+
+            // Validation
+            if (!courseData.title || !courseData.description || !courseData.category ||
+                !courseData.price || !courseData.duration || !courseData.level) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (courseData.lessons.length === 0) {
+                alert('Please add at least one lesson.');
+                return;
+            }
+
+            // Save course
+            const savedCourse = dataManager.saveCourse(courseData);
+            if (savedCourse) {
+                alert('Course created successfully!');
+                showDashboard();
+            } else {
+                alert('Failed to create course. Please try again.');
+            }
+        }
+
+        function editCourse(courseId) {
+            const course = dataManager.getCourse(courseId);
+            if (!course) {
+                alert('Course not found.');
+                return;
+            }
+
+            // Show course editing form (similar to create but pre-filled)
+            createNewCourse(); // Reuse the form
+
+            // Pre-fill the form
+            setTimeout(() => {
+                document.getElementById('courseTitle').value = course.title;
+                document.getElementById('courseDescription').value = course.description;
+                document.getElementById('courseCategory').value = course.category;
+                document.getElementById('coursePrice').value = course.price;
+                document.getElementById('courseDuration').value = course.duration;
+                document.getElementById('courseLevel').value = course.level;
+                document.getElementById('courseThumbnail').value = course.thumbnail;
+
+                // Update form title and button
+                document.querySelector('.dashboard-header h1').textContent = 'Edit Course';
+                document.querySelector('.dashboard-header p').textContent = 'Update your course details';
+
+                const saveButton = document.querySelector('button[onclick="saveCourse()"]');
+                saveButton.innerHTML = '<i class="fas fa-save"></i> Update Course';
+                saveButton.onclick = () => updateCourse(courseId);
+
+                // Load existing lessons
+                const lessonsContainer = document.getElementById('lessonsContainer');
+                lessonsContainer.innerHTML = '';
+                course.lessons.forEach(lesson => {
+                    const lessonItem = document.createElement('div');
+                    lessonItem.className = 'lesson-item';
+                    lessonItem.style.cssText = 'display: flex; gap: 1rem; margin-bottom: 0.5rem; align-items: center;';
+                    lessonItem.innerHTML = `
+                        <input type="text" placeholder="Lesson title" value="${lesson.title}" style="flex: 1; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                        <input type="text" placeholder="Duration (e.g., 30 min)" value="${lesson.duration}" style="width: 150px; padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 6px;">
+                        <button type="button" onclick="removeLesson(this)" style="padding: 0.5rem; background: #ef4444; color: white; border: none; border-radius: 6px;">Remove</button>
+                    `;
+                    lessonsContainer.appendChild(lessonItem);
+                });
+            }, 100);
+        }
+
+        function updateCourse(courseId) {
+            const currentUser = auth.getCurrentUser();
+            const existingCourse = dataManager.getCourse(courseId);
+
+            const courseData = {
+                ...existingCourse,
+                title: document.getElementById('courseTitle').value,
+                description: document.getElementById('courseDescription').value,
+                category: document.getElementById('courseCategory').value,
+                price: parseFloat(document.getElementById('coursePrice').value),
+                duration: document.getElementById('courseDuration').value,
+                level: document.getElementById('courseLevel').value,
+                thumbnail: document.getElementById('courseThumbnail').value,
+                lessons: []
+            };
+
+            // Collect lessons
+            const lessonItems = document.querySelectorAll('.lesson-item');
+            lessonItems.forEach((item, index) => {
+                const titleInput = item.querySelector('input[placeholder="Lesson title"]');
+                const durationInput = item.querySelector('input[placeholder*="Duration"]');
+
+                if (titleInput.value.trim()) {
+                    courseData.lessons.push({
+                        id: 'lesson_' + (index + 1),
+                        title: titleInput.value.trim(),
+                        duration: durationInput.value.trim() || '30 min',
+                        completed: false
+                    });
+                }
+            });
+
+            // Validation
+            if (!courseData.title || !courseData.description || !courseData.category ||
+                !courseData.price || !courseData.duration || !courseData.level) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (courseData.lessons.length === 0) {
+                alert('Please add at least one lesson.');
+                return;
+            }
+
+            // Update course
+            const updatedCourse = dataManager.saveCourse(courseData);
+            if (updatedCourse) {
+                alert('Course updated successfully!');
+                showDashboard();
+            } else {
+                alert('Failed to update course. Please try again.');
+            }
+        }
+
+        function viewCourseAnalytics(courseId) {
+            const course = dataManager.getCourse(courseId);
+            if (!course) {
+                alert('Course not found.');
+                return;
+            }
+
+            const revenue = course.price * course.enrolledStudents.length;
+            const completionRate = course.enrolledStudents.length > 0 ?
+                Math.round((course.enrolledStudents.filter(studentId => {
+                    const student = dataManager.getStudent(studentId);
+                    return student && student.completedCourses.includes(courseId);
+                }).length / course.enrolledStudents.length) * 100) : 0;
+
+            alert(`Course Analytics: ${course.title}\n\n` +
+                  `Enrolled Students: ${course.enrolledStudents.length}\n` +
+                  `Total Revenue: $${revenue}\n` +
+                  `Average Rating: ${course.rating}/5 (${course.reviews} reviews)\n` +
+                  `Completion Rate: ${completionRate}%\n` +
+                  `Status: ${course.status}\n` +
+                  `Created: ${new Date(course.createdAt).toLocaleDateString()}`);
+        }
+
+        function deleteCourse(courseId) {
+            const course = dataManager.getCourse(courseId);
+            if (!course) {
+                alert('Course not found.');
+                return;
+            }
+
+            if (confirm(`Are you sure you want to delete "${course.title}"?\n\nThis action cannot be undone and will affect ${course.enrolledStudents.length} enrolled students.`)) {
+                if (dataManager.deleteCourse(courseId)) {
+                    alert('Course deleted successfully.');
+                    showDashboard();
+                } else {
+                    alert('Failed to delete course. Please try again.');
+                }
+            }
+        }
+
+        function messageStudent(studentId) {
+            window.location.href = 'messaging.html';
+        }
+
+        function viewStudentProgress(studentId) {
+            const student = dataManager.getStudent(studentId);
+            if (!student) {
+                alert('Student not found.');
+                return;
+            }
+
+            let progressInfo = `Student Progress: ${student.firstName} ${student.lastName}\n\n`;
+            progressInfo += `Enrolled Courses: ${student.enrolledCourses.length}\n`;
+            progressInfo += `Completed Courses: ${student.completedCourses.length}\n\n`;
+
+            if (student.enrolledCourses.length > 0) {
+                progressInfo += 'Course Progress:\n';
+                student.enrolledCourses.forEach(courseId => {
+                    const course = dataManager.getCourse(courseId);
+                    const progress = student.progress[courseId];
+                    if (course && progress) {
+                        progressInfo += `• ${course.title}: ${progress.percentage}% (${progress.completed}/${progress.total} lessons)\n`;
+                    }
+                });
+            }
+
+            alert(progressInfo);
+        }
+
+        function logout() {
+            auth.logout();
+        }
+    </script>
+    <script src="auth.js"></script>
+    <script src="data-manager.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

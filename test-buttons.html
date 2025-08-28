@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Role Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background: #f0f0f0;
+        }
+        .test-card {
+            background: white;
+            padding: 2rem;
+            margin: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+        .test-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+        }
+        .test-btn:hover {
+            background: #3730a3;
+        }
+        .status {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #e0f2fe;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Role Selection Test</h1>
+    <div class="status" id="status">Click a button to test the functionality</div>
+    
+    <div class="test-card">
+        <h2>Study Provider</h2>
+        <p>For educators and teachers</p>
+        <button class="test-btn" onclick="testSelectRole('provider')">Select Provider</button>
+    </div>
+    
+    <div class="test-card">
+        <h2>Study Seeker</h2>
+        <p>For students and learners</p>
+        <button class="test-btn" onclick="testSelectRole('seeker')">Select Seeker</button>
+    </div>
+    
+    <div class="test-card">
+        <h2>Direct Links</h2>
+        <p>Test direct navigation</p>
+        <a href="provider-signup.html" class="test-btn" style="text-decoration: none; display: inline-block;">Go to Provider Signup</a>
+        <a href="student-signup.html" class="test-btn" style="text-decoration: none; display: inline-block;">Go to Student Signup</a>
+    </div>
+
+    <script>
+        function testSelectRole(role) {
+            const status = document.getElementById('status');
+            status.innerHTML = `<strong>Testing ${role} selection...</strong>`;
+            
+            // Test the function
+            console.log('Testing role:', role);
+            
+            setTimeout(() => {
+                status.innerHTML = `<strong>Redirecting to ${role} signup page...</strong>`;
+                
+                setTimeout(() => {
+                    if (role === 'provider') {
+                        window.location.href = 'provider-signup.html';
+                    } else {
+                        window.location.href = 'student-signup.html';
+                    }
+                }, 1000);
+            }, 500);
+        }
+        
+        // Test if files exist
+        function checkFiles() {
+            const files = ['provider-signup.html', 'student-signup.html'];
+            files.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        if (response.ok) {
+                            console.log(`✅ ${file} exists`);
+                        } else {
+                            console.log(`❌ ${file} not found`);
+                        }
+                    })
+                    .catch(error => {
+                        console.log(`❌ Error checking ${file}:`, error);
+                    });
+            });
+        }
+        
+        // Check files when page loads
+        window.addEventListener('load', checkFiles);
+    </script>
+</body>
+</html>

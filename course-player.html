@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Player - EduPlatform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .course-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .course-thumbnail {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .course-details h1 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .course-details p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .progress-indicator {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 350px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .sidebar-header h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .lessons-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .lesson-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lesson-item:hover {
+            background: #f9fafb;
+        }
+
+        .lesson-item.active {
+            background: #eff6ff;
+            border-right: 3px solid #3b82f6;
+        }
+
+        .lesson-item.completed {
+            background: #f0fdf4;
+        }
+
+        .lesson-status {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .lesson-status.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .lesson-status.current {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .lesson-status.locked {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .lesson-duration {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+
+        .lesson-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 2rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .lesson-body {
+            max-width: 800px;
+        }
+
+        .lesson-body h2 {
+            margin: 2rem 0 1rem 0;
+            color: #1f2937;
+        }
+
+        .lesson-body p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .lesson-body ul, .lesson-body ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+
+        .lesson-body li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .lesson-controls {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .lessons-list {
+                display: flex;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            
+            .lesson-item {
+                min-width: 200px;
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="course-info">
+            <div class="course-thumbnail" id="courseThumbnail">💻</div>
+            <div class="course-details">
+                <h1 id="courseTitle">Loading Course...</h1>
+                <p id="courseInstructor">by Instructor</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="progress-indicator" id="progressIndicator">0% Complete</div>
+            <a href="student-dashboard.html" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Course Content</h2>
+                <p id="lessonCount">0 lessons</p>
+            </div>
+            <div class="lessons-list" id="lessonsList">
+                <!-- Lessons will be loaded here -->
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-play-circle"></i>
+                <h3>Select a lesson to start learning</h3>
+                <p>Choose a lesson from the sidebar to begin</p>
+            </div>
+
+            <div class="lesson-content" id="lessonContent" style="display: none;">
+                <div class="lesson-header">
+                    <h1 id="lessonTitle">Lesson Title</h1>
+                    <div class="lesson-meta">
+                        <span><i class="fas fa-clock"></i> <span id="lessonDuration">30 min</span></span>
+                        <span><i class="fas fa-list-ol"></i> Lesson <span id="lessonNumber">1</span></span>
+                    </div>
+                </div>
+                <div class="lesson-body" id="lessonBody">
+                    <!-- Lesson content will be loaded here -->
+                </div>
+            </div>
+
+            <div class="lesson-controls" id="lessonControls" style="display: none;">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousLesson()">
+                    <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <div>
+                    <button class="btn btn-primary" id="completeBtn" onclick="completeLesson()">
+                        <i class="fas fa-check"></i> Mark as Complete
+                    </button>
+                </div>
+                <button class="btn btn-secondary" id="nextBtn" onclick="nextLesson()">
+                    Next <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="data-manager.js"></script>
+    <script>
+        let currentCourse = null;
+        let currentLesson = null;
+        let currentUser = null;
+        let student = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!auth.isLoggedIn || auth.getUserRole() !== 'student') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = auth.getCurrentUser();
+            student = dataManager.getStudent(currentUser.id);
+
+            // Get course ID from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const courseId = urlParams.get('courseId');
+
+            if (!courseId) {
+                alert('No course specified. Redirecting to dashboard.');
+                window.location.href = 'student-dashboard.html';
+                return;
+            }
+
+            loadCourse(courseId);
+        });
+
+        function loadCourse(courseId) {
+            currentCourse = dataManager.getCourse(courseId);
+
+            if (!currentCourse) {
+                alert('Course not found. Redirecting to dashboard.');
+                window.location.href = 'student-dashboard.html';
+                return;
+            }
+
+            // Check if student is enrolled
+            if (!student || !student.enrolledCourses.includes(courseId)) {
+                alert('You are not enrolled in this course. Redirecting to dashboard.');
+                window.location.href = 'student-dashboard.html';
+                return;
+            }
+
+            // Update course header
+            document.getElementById('courseThumbnail').textContent = currentCourse.thumbnail;
+            document.getElementById('courseTitle').textContent = currentCourse.title;
+            document.getElementById('courseInstructor').textContent = 'by ' + currentCourse.instructor;
+            document.getElementById('lessonCount').textContent = currentCourse.lessons.length + ' lessons';
+
+            // Update progress
+            const progress = student.progress[courseId] || { completed: 0, total: currentCourse.lessons.length, percentage: 0 };
+            document.getElementById('progressIndicator').textContent = progress.percentage + '% Complete';
+
+            // Load lessons
+            loadLessons();
+        }
+
+        function loadLessons() {
+            const lessonsList = document.getElementById('lessonsList');
+            lessonsList.innerHTML = '';
+
+            const progress = student.progress[currentCourse.id] || { completed: 0, total: currentCourse.lessons.length, percentage: 0 };
+
+            currentCourse.lessons.forEach((lesson, index) => {
+                const lessonElement = document.createElement('div');
+                lessonElement.className = 'lesson-item';
+                lessonElement.onclick = () => loadLesson(lesson, index);
+
+                // Determine lesson status
+                let statusClass = 'locked';
+                let statusIcon = 'fas fa-lock';
+
+                if (lesson.completed) {
+                    statusClass = 'completed';
+                    statusIcon = 'fas fa-check';
+                    lessonElement.classList.add('completed');
+                } else if (index === 0 || currentCourse.lessons[index - 1].completed) {
+                    statusClass = 'current';
+                    statusIcon = 'fas fa-play';
+                }
+
+                lessonElement.innerHTML = `
+                    <div class="lesson-status ${statusClass}">
+                        <i class="${statusIcon}"></i>
+                    </div>
+                    <div class="lesson-info">
+                        <div class="lesson-title">${lesson.title}</div>
+                        <div class="lesson-duration">${lesson.duration}</div>
+                    </div>
+                `;
+
+                lessonsList.appendChild(lessonElement);
+            });
+        }
+
+        function loadLesson(lesson, index) {
+            // Check if lesson is accessible
+            if (index > 0 && !currentCourse.lessons[index - 1].completed) {
+                alert('Please complete the previous lesson first.');
+                return;
+            }
+
+            currentLesson = { ...lesson, index };
+
+            // Update active lesson
+            document.querySelectorAll('.lesson-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelectorAll('.lesson-item')[index].classList.add('active');
+
+            // Show lesson content
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('lessonContent').style.display = 'block';
+            document.getElementById('lessonControls').style.display = 'flex';
+
+            // Update lesson details
+            document.getElementById('lessonTitle').textContent = lesson.title;
+            document.getElementById('lessonDuration').textContent = lesson.duration;
+            document.getElementById('lessonNumber').textContent = index + 1;
+
+            // Generate lesson content
+            generateLessonContent(lesson, index);
+
+            // Update navigation buttons
+            updateNavigationButtons(index);
+        }
+
+        function generateLessonContent(lesson, index) {
+            const lessonBody = document.getElementById('lessonBody');
+
+            // Generate sample content based on lesson title and course
+            let content = `
+                <h2>Welcome to ${lesson.title}</h2>
+                <p>In this lesson, you'll learn about the fundamentals of ${lesson.title.toLowerCase()}. This is an essential topic in ${currentCourse.title}.</p>
+
+                <h2>Learning Objectives</h2>
+                <ul>
+                    <li>Understand the core concepts of ${lesson.title.toLowerCase()}</li>
+                    <li>Apply practical techniques and best practices</li>
+                    <li>Complete hands-on exercises to reinforce learning</li>
+                    <li>Prepare for the next lesson in the sequence</li>
+                </ul>
+
+                <h2>Key Concepts</h2>
+                <p>Let's dive into the main concepts you'll need to master:</p>
+
+                <h3>1. Foundation Knowledge</h3>
+                <p>Before we begin, it's important to understand the basic principles that underpin ${lesson.title.toLowerCase()}. These concepts will serve as the building blocks for more advanced topics.</p>
+
+                <h3>2. Practical Application</h3>
+                <p>Theory is important, but practical application is where real learning happens. In this section, we'll work through examples and exercises.</p>
+            `;
+
+            // Add code examples for programming courses
+            if (currentCourse.category === 'Programming' || currentCourse.title.toLowerCase().includes('javascript') || currentCourse.title.toLowerCase().includes('python')) {
+                content += `
+                    <h3>3. Code Example</h3>
+                    <p>Here's a practical example to illustrate the concepts:</p>
+                    <div class="code-block">
+// Example code for ${lesson.title}
+function example() {
+    console.log("Learning ${lesson.title}");
+
+    // Your code implementation here
+    const result = processData();
+    return result;
+}
+
+// Practice exercise
+example();
+                    </div>
+                `;
+            }
+
+            content += `
+                <h2>Summary</h2>
+                <p>In this lesson, we covered the essential aspects of ${lesson.title.toLowerCase()}. Make sure you understand these concepts before moving on to the next lesson.</p>
+
+                <h2>Next Steps</h2>
+                <p>Once you've completed this lesson, you'll be ready to move on to more advanced topics. Click "Mark as Complete" when you're ready to proceed.</p>
+            `;
+
+            lessonBody.innerHTML = content;
+        }
+
+        function updateNavigationButtons(index) {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const completeBtn = document.getElementById('completeBtn');
+
+            // Previous button
+            prevBtn.disabled = index === 0;
+
+            // Next button
+            nextBtn.disabled = index === currentCourse.lessons.length - 1;
+
+            // Complete button
+            if (currentCourse.lessons[index].completed) {
+                completeBtn.innerHTML = '<i class="fas fa-check"></i> Completed';
+                completeBtn.disabled = true;
+            } else {
+                completeBtn.innerHTML = '<i class="fas fa-check"></i> Mark as Complete';
+                completeBtn.disabled = false;
+            }
+        }
+
+        function previousLesson() {
+            if (currentLesson && currentLesson.index > 0) {
+                const prevLesson = currentCourse.lessons[currentLesson.index - 1];
+                loadLesson(prevLesson, currentLesson.index - 1);
+            }
+        }
+
+        function nextLesson() {
+            if (currentLesson && currentLesson.index < currentCourse.lessons.length - 1) {
+                const nextLesson = currentCourse.lessons[currentLesson.index + 1];
+                loadLesson(nextLesson, currentLesson.index + 1);
+            }
+        }
+
+        function completeLesson() {
+            if (!currentLesson || currentCourse.lessons[currentLesson.index].completed) {
+                return;
+            }
+
+            // Mark lesson as completed
+            const success = dataManager.updateProgress(currentUser.id, currentCourse.id, currentLesson.id);
+
+            if (success) {
+                // Update local data
+                currentCourse.lessons[currentLesson.index].completed = true;
+                student = dataManager.getStudent(currentUser.id); // Refresh student data
+
+                // Update UI
+                loadLessons(); // Refresh lesson list
+                updateNavigationButtons(currentLesson.index);
+
+                // Update progress indicator
+                const progress = student.progress[currentCourse.id];
+                document.getElementById('progressIndicator').textContent = progress.percentage + '% Complete';
+
+                // Show completion message
+                if (progress.percentage === 100) {
+                    setTimeout(() => {
+                        alert('🎉 Congratulations! You have completed the entire course!\n\nYou have earned a certificate for this course. Check your certificates in the dashboard.');
+                    }, 500);
+                } else {
+                    // Auto-advance to next lesson if available
+                    if (currentLesson.index < currentCourse.lessons.length - 1) {
+                        setTimeout(() => {
+                            if (confirm('Great job! Would you like to continue to the next lesson?')) {
+                                nextLesson();
+                            }
+                        }, 1000);
+                    }
+                }
+            } else {
+                alert('Failed to mark lesson as complete. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

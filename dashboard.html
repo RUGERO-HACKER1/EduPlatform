@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPlatform</span>
+            </div>
+        </div>
+        
+        <nav class="header-nav">
+            <a href="dashboard.html" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="courses.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>Courses</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Schedule</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search courses...">
+            </div>
+            <div class="notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="profile-dropdown">
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Profile">
+                </div>
+                <div class="dropdown-content">
+                    <a href="#"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>Welcome back, John! 👋</h1>
+                <p>Ready to continue your learning journey? You have 3 courses in progress.</p>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Courses Enrolled</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">48h</span>
+                        <span class="stat-label">Learning Time</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Certificates</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Continue Learning -->
+        <section class="continue-learning">
+            <h2>Continue Learning</h2>
+            <div class="course-progress-grid">
+                <div class="progress-card">
+                    <div class="course-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=200&fit=crop" alt="JavaScript Course">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3>Advanced JavaScript</h3>
+                        <p>Master modern JavaScript concepts</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Lesson 8 of 12</span>
+                            <span>75% Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="course-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop" alt="Python Course">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3>Python for Data Science</h3>
+                        <p>Learn data analysis with Python</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Lesson 5 of 15</span>
+                            <span>45% Complete</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="course-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=300&h=200&fit=crop" alt="UI/UX Course">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="course-info">
+                        <h3>UI/UX Design Fundamentals</h3>
+                        <p>Create beautiful user interfaces</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Lesson 9 of 10</span>
+                            <span>90% Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity & Recommendations -->
+        <div class="dashboard-grid">
+            <section class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Completed "Async/Await in JavaScript"</h4>
+                            <p>Advanced JavaScript Course</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Earned Certificate</h4>
+                            <p>HTML & CSS Fundamentals</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Rated Course</h4>
+                            <p>React.js Complete Guide - 5 stars</p>
+                            <span class="activity-time">3 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recommendations">
+                <h2>Recommended for You</h2>
+                <div class="recommendation-list">
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=80&h=60&fit=crop" alt="Course">
+                        <div class="recommendation-content">
+                            <h4>Node.js Backend Development</h4>
+                            <p>Build scalable server applications</p>
+                            <div class="recommendation-meta">
+                                <span class="rating">
+                                    <i class="fas fa-star"></i> 4.8
+                                </span>
+                                <span class="duration">12 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=80&h=60&fit=crop" alt="Course">
+                        <div class="recommendation-content">
+                            <h4>Machine Learning Basics</h4>
+                            <p>Introduction to ML algorithms</p>
+                            <div class="recommendation-meta">
+                                <span class="rating">
+                                    <i class="fas fa-star"></i> 4.9
+                                </span>
+                                <span class="duration">20 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>EduBot Assistant</h4>
+                <span class="chatbot-status">Online</span>
+            </div>
+            <button class="chatbot-minimize" onclick="toggleChatbot()">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>🎓 Hi John! I can help you with your learning journey:</p>
+                    <ul>
+                        <li>Finding new courses to enroll in</li>
+                        <li>Understanding your progress</li>
+                        <li>Getting study tips and motivation</li>
+                        <li>Technical support</li>
+                        <li>Certificate information</li>
+                    </ul>
+                    <p>What can I help you with today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickMessage('Recommend courses for me')">
+                Course Recommendations
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('How am I doing in my courses?')">
+                My Progress
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('Study tips please')">
+                Study Tips
+            </button>
+        </div>
+
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything..." onkeypress="handleChatKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

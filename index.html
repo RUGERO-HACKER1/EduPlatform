@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Choose Your Path</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="role-selection-page">
+    <!-- Role Selection Container -->
+    <div class="role-selection-container">
+        <!-- Header -->
+        <header class="selection-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduPlatform</h1>
+            </div>
+            <p class="tagline">Empowering Education Through Technology</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="selection-main">
+            <div class="selection-intro">
+                <h2>Choose Your Learning Path</h2>
+                <p>Select your role to access the appropriate features and dashboard</p>
+            </div>
+
+            <div class="role-cards">
+                <!-- Study Provider Card -->
+                <a href="provider-signup.html" class="role-card provider-card" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="card-header">
+                        <div class="role-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Study Provider</h3>
+                        <p class="role-subtitle">Administrator • Teacher • Instructor</p>
+                    </div>
+
+                    <div class="card-content">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Create and manage courses</li>
+                            <li><i class="fas fa-check"></i> Track student progress</li>
+                            <li><i class="fas fa-check"></i> Upload learning materials</li>
+                            <li><i class="fas fa-check"></i> Generate reports and analytics</li>
+                            <li><i class="fas fa-check"></i> Manage assignments and grades</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="role-btn provider-btn">
+                            <span>Create Teacher Account</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <p class="role-note">Perfect for educators, trainers, and content creators</p>
+                    </div>
+
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Active Teachers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2K+</span>
+                            <span class="stat-label">Courses Created</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Study Seeker Card -->
+                <a href="student-signup.html" class="role-card seeker-card" style="text-decoration: none; color: inherit; display: block;">
+                    <div class="card-header">
+                        <div class="role-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Study Seeker</h3>
+                        <p class="role-subtitle">Student • Learner • Professional</p>
+                    </div>
+
+                    <div class="card-content">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Browse and enroll in courses</li>
+                            <li><i class="fas fa-check"></i> Track your learning progress</li>
+                            <li><i class="fas fa-check"></i> Access learning materials</li>
+                            <li><i class="fas fa-check"></i> Earn certificates and badges</li>
+                            <li><i class="fas fa-check"></i> Join study communities</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="role-btn seeker-btn">
+                            <span>Create Student Account</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <p class="role-note">Perfect for students, professionals, and lifelong learners</p>
+                    </div>
+
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Active Students</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <div class="info-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Trusted Platform</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>24/7 Support Available</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile & Desktop Compatible</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Background Elements -->
+        <div class="background-elements">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="chatbot-info">
+                <h4>EduBot Assistant</h4>
+                <span class="chatbot-status">Online</span>
+            </div>
+            <button class="chatbot-minimize" onclick="toggleChatbot()">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>👋 Hi there! I'm EduBot, your learning assistant. I can help you:</p>
+                    <ul>
+                        <li>Choose the right role for you</li>
+                        <li>Answer questions about our platform</li>
+                        <li>Guide you through the registration process</li>
+                        <li>Recommend courses based on your interests</li>
+                    </ul>
+                    <p>How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chatbot-quick-actions">
+            <button class="quick-action-btn" onclick="sendQuickMessage('What is the difference between provider and student roles?')">
+                Role Differences
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('How do I get started?')">
+                Getting Started
+            </button>
+            <button class="quick-action-btn" onclick="sendQuickMessage('What courses are available?')">
+                Available Courses
+            </button>
+        </div>
+
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+        <span class="chatbot-notification">1</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
