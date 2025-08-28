@@ -7,6 +7,137 @@
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Enhanced form validation styles */
+        .input-wrapper.error input,
+        .input-wrapper.error select {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .input-wrapper.error i {
+            color: #ef4444;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .error-message::before {
+            content: "⚠";
+            font-size: 1rem;
+        }
+
+        .general-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+
+        .general-error i {
+            color: #dc2626;
+            font-size: 1.25rem;
+        }
+
+        /* Loading state for submit button */
+        .signup-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .signup-btn .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success states */
+        .input-wrapper.success input,
+        .input-wrapper.success select {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+
+        .input-wrapper.success i {
+            color: #10b981;
+        }
+
+        /* Real-time validation feedback */
+        .validation-feedback {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .validation-feedback.valid {
+            color: #10b981;
+        }
+
+        .validation-feedback.invalid {
+            color: #ef4444;
+        }
+
+        /* Password strength indicator */
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-fill.weak {
+            width: 25%;
+            background: #ef4444;
+        }
+
+        .strength-fill.fair {
+            width: 50%;
+            background: #f59e0b;
+        }
+
+        .strength-fill.good {
+            width: 75%;
+            background: #3b82f6;
+        }
+
+        .strength-fill.strong {
+            width: 100%;
+            background: #10b981;
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body class="signup-page student-signup">
     <div class="signup-container">
@@ -115,6 +246,12 @@
                                     <i class="fas fa-eye" id="toggleIcon1"></i>
                                 </button>
                             </div>
+                            <div class="password-strength" id="passwordStrength" style="display: none;">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <div class="strength-text" id="strengthText"></div>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="confirmPassword">Confirm Password</label>
@@ -125,6 +262,7 @@
                                     <i class="fas fa-eye" id="toggleIcon2"></i>
                                 </button>
                             </div>
+                            <div class="validation-feedback" id="confirmPasswordFeedback" style="display: none;"></div>
                         </div>
                     </div>
 
@@ -290,60 +428,376 @@
     </div>
 
     <script>
-        // Student signup functionality
+        // Enhanced student signup functionality
         document.getElementById('studentSignupForm').addEventListener('submit', function(e) {
             e.preventDefault();
+
+            // Clear previous error messages
+            clearErrorMessages();
 
             // Get form data
             const formData = new FormData(this);
             const data = Object.fromEntries(formData);
 
-            // Basic validation
-            if (!data.firstName || !data.lastName || !data.email || !data.password || !data.confirmPassword || !data.terms) {
-                alert('Please fill in all required fields and accept the terms of service.');
+            // Enhanced validation
+            const validationResult = validateFormData(data);
+            if (!validationResult.isValid) {
+                displayErrors(validationResult.errors);
                 return;
             }
 
-            if (data.password !== data.confirmPassword) {
-                alert('Passwords do not match!');
+            // Show loading state
+            const submitBtn = document.querySelector('.signup-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitBtn.disabled = true;
+
+            // Check if email already exists
+            if (isEmailAlreadyRegistered(data.email)) {
+                displayErrors([{field: 'email', message: 'This email is already registered. Please use a different email or sign in.'}]);
+                resetSubmitButton(submitBtn, originalText);
                 return;
             }
 
-            if (data.password.length < 6) {
-                alert('Password must be at least 6 characters long.');
-                return;
-            }
-
-            // Create user data
+            // Create enhanced user data
             const userData = {
                 ...data,
                 role: 'student',
-                id: 'student_' + Date.now(),
+                id: 'student_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
                 enrolledCourses: [],
                 completedCourses: [],
                 progress: {},
                 certificates: [],
-                registrationDate: new Date().toISOString()
+                achievements: [],
+                studyStreak: 0,
+                totalStudyHours: 0,
+                profilePicture: null,
+                preferences: {
+                    notifications: data.marketing === 'on',
+                    theme: 'light',
+                    language: 'en'
+                },
+                registrationDate: new Date().toISOString(),
+                lastLoginDate: null,
+                isActive: true
             };
 
             // Register user using auth system
-            if (auth.register(userData)) {
-                // Show success modal
-                document.getElementById('successModal').style.display = 'flex';
+            setTimeout(() => {
+                if (auth.register(userData)) {
+                    // Show success modal
+                    document.getElementById('successModal').style.display = 'flex';
 
-                // Redirect to dashboard after 3 seconds
-                setTimeout(() => {
-                    window.location.href = 'student-dashboard-new.html';
-                }, 3000);
-            } else {
-                alert('Registration failed. Please try again.');
-            }
+                    // Redirect to dashboard after 3 seconds
+                    setTimeout(() => {
+                        window.location.href = 'student-dashboard.html';
+                    }, 3000);
+                } else {
+                    displayErrors([{field: 'general', message: 'Registration failed. Please try again.'}]);
+                    resetSubmitButton(submitBtn, originalText);
+                }
+            }, 1000); // Simulate processing time
         });
+
+        // Enhanced validation function
+        function validateFormData(data) {
+            const errors = [];
+
+            // Name validation
+            if (!data.firstName || data.firstName.trim().length < 2) {
+                errors.push({field: 'firstName', message: 'First name must be at least 2 characters long'});
+            }
+            if (!data.lastName || data.lastName.trim().length < 2) {
+                errors.push({field: 'lastName', message: 'Last name must be at least 2 characters long'});
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!data.email || !emailRegex.test(data.email)) {
+                errors.push({field: 'email', message: 'Please enter a valid email address'});
+            }
+
+            // Required fields validation
+            if (!data.interests) {
+                errors.push({field: 'interests', message: 'Please select your learning interests'});
+            }
+            if (!data.level) {
+                errors.push({field: 'level', message: 'Please select your current level'});
+            }
+            if (!data.goal) {
+                errors.push({field: 'goal', message: 'Please select your learning goal'});
+            }
+
+            // Password validation
+            if (!data.password) {
+                errors.push({field: 'password', message: 'Password is required'});
+            } else if (data.password.length < 8) {
+                errors.push({field: 'password', message: 'Password must be at least 8 characters long'});
+            } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(data.password)) {
+                errors.push({field: 'password', message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number'});
+            }
+
+            // Confirm password validation
+            if (!data.confirmPassword) {
+                errors.push({field: 'confirmPassword', message: 'Please confirm your password'});
+            } else if (data.password !== data.confirmPassword) {
+                errors.push({field: 'confirmPassword', message: 'Passwords do not match'});
+            }
+
+            // Terms validation
+            if (!data.terms) {
+                errors.push({field: 'terms', message: 'You must accept the terms of service to continue'});
+            }
+
+            return {
+                isValid: errors.length === 0,
+                errors: errors
+            };
+        }
+
+        // Check if email is already registered
+        function isEmailAlreadyRegistered(email) {
+            // Check in localStorage for existing users
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('registeredUser_')) {
+                    try {
+                        const userData = JSON.parse(localStorage.getItem(key));
+                        if (userData && userData.email === email) {
+                            return true;
+                        }
+                    } catch (e) {
+                        // Ignore invalid JSON
+                    }
+                }
+            }
+            return false;
+        }
+
+        // Display validation errors
+        function displayErrors(errors) {
+            errors.forEach(error => {
+                const field = document.getElementById(error.field);
+                if (field) {
+                    const inputWrapper = field.closest('.input-wrapper') || field.closest('.form-group');
+                    if (inputWrapper) {
+                        // Add error class
+                        inputWrapper.classList.add('error');
+
+                        // Create error message element
+                        const errorElement = document.createElement('div');
+                        errorElement.className = 'error-message';
+                        errorElement.textContent = error.message;
+
+                        // Insert error message
+                        inputWrapper.appendChild(errorElement);
+                    }
+                } else if (error.field === 'general') {
+                    // Show general error at the top of the form
+                    const form = document.getElementById('studentSignupForm');
+                    const errorElement = document.createElement('div');
+                    errorElement.className = 'general-error';
+                    errorElement.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${error.message}`;
+                    form.insertBefore(errorElement, form.firstChild);
+                }
+            });
+        }
+
+        // Clear all error messages
+        function clearErrorMessages() {
+            // Remove error classes and messages
+            document.querySelectorAll('.error').forEach(element => {
+                element.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(element => {
+                element.remove();
+            });
+            document.querySelectorAll('.general-error').forEach(element => {
+                element.remove();
+            });
+        }
+
+        // Reset submit button
+        function resetSubmitButton(button, originalText) {
+            button.innerHTML = originalText;
+            button.disabled = false;
+        }
+
+        // Real-time validation setup
+        document.addEventListener('DOMContentLoaded', function() {
+            setupRealTimeValidation();
+        });
+
+        function setupRealTimeValidation() {
+            // Password strength checking
+            const passwordField = document.getElementById('password');
+            const confirmPasswordField = document.getElementById('confirmPassword');
+            const emailField = document.getElementById('email');
+
+            passwordField.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+
+            confirmPasswordField.addEventListener('input', function() {
+                checkPasswordMatch();
+            });
+
+            emailField.addEventListener('blur', function() {
+                validateEmailField(this.value);
+            });
+
+            // Real-time field validation
+            const requiredFields = ['firstName', 'lastName', 'interests', 'level', 'goal'];
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('blur', function() {
+                        validateField(fieldId, this.value);
+                    });
+                }
+            });
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthIndicator = document.getElementById('passwordStrength');
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+
+            if (!password) {
+                strengthIndicator.style.display = 'none';
+                return;
+            }
+
+            strengthIndicator.style.display = 'block';
+
+            let score = 0;
+            let feedback = [];
+
+            // Length check
+            if (password.length >= 8) score++;
+            else feedback.push('At least 8 characters');
+
+            // Lowercase check
+            if (/[a-z]/.test(password)) score++;
+            else feedback.push('One lowercase letter');
+
+            // Uppercase check
+            if (/[A-Z]/.test(password)) score++;
+            else feedback.push('One uppercase letter');
+
+            // Number check
+            if (/\d/.test(password)) score++;
+            else feedback.push('One number');
+
+            // Special character check
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) score++;
+
+            // Update strength indicator
+            const strengthLevels = ['weak', 'fair', 'good', 'strong'];
+            const strengthTexts = ['Weak', 'Fair', 'Good', 'Strong'];
+
+            let level = Math.min(Math.floor(score / 1.25), 3);
+
+            strengthFill.className = `strength-fill ${strengthLevels[level]}`;
+            strengthText.textContent = `${strengthTexts[level]} password`;
+            strengthText.className = `strength-text ${strengthLevels[level]}`;
+
+            if (feedback.length > 0 && level < 2) {
+                strengthText.textContent += ` - Need: ${feedback.join(', ')}`;
+            }
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const feedback = document.getElementById('confirmPasswordFeedback');
+
+            if (!confirmPassword) {
+                feedback.style.display = 'none';
+                return;
+            }
+
+            feedback.style.display = 'block';
+
+            if (password === confirmPassword) {
+                feedback.className = 'validation-feedback valid';
+                feedback.innerHTML = '<i class="fas fa-check"></i> Passwords match';
+            } else {
+                feedback.className = 'validation-feedback invalid';
+                feedback.innerHTML = '<i class="fas fa-times"></i> Passwords do not match';
+            }
+        }
+
+        function validateEmailField(email) {
+            const emailField = document.getElementById('email');
+            const inputWrapper = emailField.closest('.input-wrapper');
+
+            // Remove existing feedback
+            const existingFeedback = inputWrapper.parentNode.querySelector('.validation-feedback');
+            if (existingFeedback) {
+                existingFeedback.remove();
+            }
+
+            if (!email) return;
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const feedback = document.createElement('div');
+            feedback.className = 'validation-feedback';
+
+            if (emailRegex.test(email)) {
+                if (isEmailAlreadyRegistered(email)) {
+                    feedback.className += ' invalid';
+                    feedback.innerHTML = '<i class="fas fa-times"></i> Email already registered';
+                    inputWrapper.classList.remove('success');
+                    inputWrapper.classList.add('error');
+                } else {
+                    feedback.className += ' valid';
+                    feedback.innerHTML = '<i class="fas fa-check"></i> Email available';
+                    inputWrapper.classList.remove('error');
+                    inputWrapper.classList.add('success');
+                }
+            } else {
+                feedback.className += ' invalid';
+                feedback.innerHTML = '<i class="fas fa-times"></i> Invalid email format';
+                inputWrapper.classList.remove('success');
+                inputWrapper.classList.add('error');
+            }
+
+            inputWrapper.parentNode.appendChild(feedback);
+        }
+
+        function validateField(fieldId, value) {
+            const field = document.getElementById(fieldId);
+            const inputWrapper = field.closest('.input-wrapper') || field.closest('.form-group');
+
+            // Remove existing validation classes
+            inputWrapper.classList.remove('error', 'success');
+
+            let isValid = false;
+
+            switch(fieldId) {
+                case 'firstName':
+                case 'lastName':
+                    isValid = value && value.trim().length >= 2;
+                    break;
+                case 'interests':
+                case 'level':
+                case 'goal':
+                    isValid = value && value !== '';
+                    break;
+            }
+
+            if (isValid) {
+                inputWrapper.classList.add('success');
+            } else if (value) { // Only show error if user has entered something
+                inputWrapper.classList.add('error');
+            }
+        }
 
         // Close modal function
         function closeModal() {
             document.getElementById('successModal').style.display = 'none';
-            window.location.href = 'student-dashboard-new.html';
+            window.location.href = 'student-dashboard.html';
         }
 
         // Toggle password visibility

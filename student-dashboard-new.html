@@ -129,6 +129,7 @@
             padding: 0.5rem;
             border-radius: 8px;
             transition: background 0.3s ease;
+            position: relative;
         }
 
         .user-profile:hover {
@@ -145,6 +146,841 @@
             justify-content: center;
             font-weight: 600;
             font-size: 1.1rem;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 280px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            margin-top: 8px;
+        }
+
+        .profile-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar-large {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2px;
+        }
+
+        .user-email {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .dropdown-menu {
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #374151;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background: #f8fafc;
+            color: #667eea;
+        }
+
+        .dropdown-item.logout {
+            color: #ef4444;
+        }
+
+        .dropdown-item.logout:hover {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 0.5rem 0;
+        }
+
+        .message-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Section styles */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .section-header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #1f2937;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: #6b7280;
+            margin: 0.5rem 0 0 0;
+        }
+
+        /* Messages section styles */
+        .messages-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            height: 600px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .messages-sidebar {
+            background: #f8fafc;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .conversation-item:hover {
+            background: #e5e7eb;
+        }
+
+        .conversation-item.unread {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .conversation-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .conversation-role {
+            font-size: 0.75rem;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .unread-badge {
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        .conversation-preview {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-time {
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        .messages-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .no-conversation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6b7280;
+        }
+
+        .no-conversation i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Course grid styles */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card.enrolled {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .course-card.enrolled:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .course-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-progress-overlay {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .progress-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #667eea;
+            backdrop-filter: blur(10px);
+        }
+
+        .course-progress-bar {
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Professional UI Components */
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-icon {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow: hidden;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Message UI Components */
+        .conversation-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+        }
+
+        .conversation-details h3 {
+            margin: 0;
+            color: #1f2937;
+        }
+
+        .status {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .status.online {
+            color: #10b981;
+        }
+
+        .status.instructor {
+            color: #8b5cf6;
+        }
+
+        .conversation-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .messages-list {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 1rem;
+            align-items: flex-end;
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            max-width: 70%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .message.sent .message-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .message-input-container {
+            padding: 1rem;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .message-input {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .message-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .message-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Empty states */
+        .empty-conversations {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .empty-conversations i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-conversations h3 {
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+
+        /* Real-time notification styles */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 10001;
+            min-width: 300px;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .notification-toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .notification-toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .notification-toast.warning {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .notification-toast.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .notification-toast.message {
+            border-left: 4px solid #8b5cf6;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            gap: 0.75rem;
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+
+        .toast-icon .fa-check-circle {
+            color: #10b981;
+        }
+
+        .toast-icon .fa-exclamation-circle {
+            color: #ef4444;
+        }
+
+        .toast-icon .fa-exclamation-triangle {
+            color: #f59e0b;
+        }
+
+        .toast-icon .fa-info-circle {
+            color: #3b82f6;
+        }
+
+        .toast-icon .fa-comment {
+            color: #8b5cf6;
+        }
+
+        .toast-message {
+            flex: 1;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .toast-close:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Typing indicator styles */
+        .typing-indicator .message-bubble {
+            background: #e5e7eb;
+            padding: 0.75rem 1rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6b7280;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Progress animations */
+        .progress-fill {
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-value {
+            transition: all 0.5s ease;
+        }
+
+        /* Responsive design improvements */
+        @media (max-width: 768px) {
+            .messages-container {
+                grid-template-columns: 1fr;
+                height: calc(100vh - 200px);
+            }
+
+            .messages-sidebar {
+                display: none;
+            }
+
+            .notification-toast {
+                right: 10px;
+                left: 10px;
+                min-width: auto;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+        }
+
+        /* Loading states */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hover effects for better interactivity */
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .course-card:hover .course-progress-overlay {
+            opacity: 1;
+        }
+
+        /* Focus states for accessibility */
+        .nav-item:focus,
+        .btn-primary:focus,
+        .btn-secondary:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        /* Dark mode support (future enhancement) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #1f2937;
+                --bg-secondary: #374151;
+                --text-primary: #f9fafb;
+                --text-secondary: #d1d5db;
+            }
         }
 
         .main-container {
@@ -530,6 +1366,11 @@
                     <i class="fas fa-book"></i>
                     Courses
                 </a>
+                <a href="#" class="nav-item" onclick="showSection('messages')">
+                    <i class="fas fa-comments"></i>
+                    Messages
+                    <span class="message-badge" id="messageBadge" style="display: none;">0</span>
+                </a>
                 <a href="#" class="nav-item" onclick="showSection('schedule')">
                     <i class="fas fa-calendar"></i>
                     Schedule
@@ -551,10 +1392,44 @@
                     <span class="notification-badge" id="notificationCount">3</span>
                 </div>
                 
-                <div class="user-profile" onclick="showProfile()">
+                <div class="user-profile" onclick="toggleProfileDropdown()">
                     <div class="user-avatar" id="userAvatar">J</div>
                     <span id="userName">John</span>
                     <i class="fas fa-chevron-down"></i>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="dropdown-header">
+                            <div class="user-info">
+                                <div class="user-avatar-large" id="userAvatarLarge">J</div>
+                                <div class="user-details">
+                                    <div class="user-name" id="dropdownUserName">John Doe</div>
+                                    <div class="user-email" id="dropdownUserEmail">john@example.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a href="#" onclick="showProfile()" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a href="#" onclick="showSettings()" class="dropdown-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a href="#" onclick="showAchievements()" class="dropdown-item">
+                                <i class="fas fa-trophy"></i>
+                                <span>Achievements</span>
+                            </a>
+                            <a href="#" onclick="showHelp()" class="dropdown-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help & Support</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()" class="dropdown-item logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -661,8 +1536,16 @@
             currentUser = auth.getCurrentUser();
             studentData = dataManager.getStudent(currentUser.id);
 
+            // Initialize all systems
             initializeDashboard();
             loadDashboardData();
+            initializeRealTimeUpdates();
+            updateStudyStreak();
+
+            // Show welcome notification
+            setTimeout(() => {
+                showNotificationToast(`Welcome back, ${currentUser.firstName}! Ready to continue learning?`, 'info');
+            }, 1000);
         });
 
         function initializeDashboard() {
@@ -897,16 +1780,198 @@
             });
         }
 
+        // Enhanced real-time notification system
         function loadNotificationCount() {
-            const messages = dataManager.getMessages(currentUser.id);
-            const unreadCount = messages.filter(msg => !msg.read && msg.receiverId === currentUser.id).length;
+            if (!currentUser) return;
+
+            const unreadMessages = dataManager.getUnreadMessageCount(currentUser.id);
+            const unreadNotifications = dataManager.getUnreadNotificationCount(currentUser.id);
+            const totalUnread = unreadMessages + unreadNotifications;
 
             const notificationBadge = document.getElementById('notificationCount');
-            if (unreadCount > 0) {
-                notificationBadge.textContent = unreadCount;
+            const messageBadge = document.getElementById('messageBadge');
+
+            // Update notification badge
+            if (totalUnread > 0) {
+                notificationBadge.textContent = totalUnread;
                 notificationBadge.style.display = 'flex';
             } else {
                 notificationBadge.style.display = 'none';
+            }
+
+            // Update message badge
+            if (messageBadge) {
+                if (unreadMessages > 0) {
+                    messageBadge.textContent = unreadMessages;
+                    messageBadge.style.display = 'inline-block';
+                } else {
+                    messageBadge.style.display = 'none';
+                }
+            }
+        }
+
+        // Real-time updates system
+        function initializeRealTimeUpdates() {
+            // Check for updates every 30 seconds
+            setInterval(() => {
+                if (currentUser) {
+                    loadNotificationCount();
+                    checkForNewMessages();
+                    updateUserActivity();
+                }
+            }, 30000);
+
+            // Check for updates when page becomes visible
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && currentUser) {
+                    loadNotificationCount();
+                    checkForNewMessages();
+                }
+            });
+        }
+
+        function checkForNewMessages() {
+            if (!currentUser) return;
+
+            const conversations = dataManager.getConversations(currentUser.id);
+            const hasNewMessages = conversations.some(conv => conv.unreadCount > 0);
+
+            if (hasNewMessages && window.currentConversationUserId) {
+                // Refresh current conversation if it has new messages
+                const currentConv = conversations.find(conv => conv.userId === window.currentConversationUserId);
+                if (currentConv && currentConv.unreadCount > 0) {
+                    // Auto-refresh the conversation
+                    openConversation(window.currentConversationUserId);
+                }
+            }
+        }
+
+        function updateUserActivity() {
+            if (!currentUser) return;
+
+            // Track user activity
+            auth.trackUserActivity('page_view', {
+                page: 'student_dashboard',
+                timestamp: new Date().toISOString()
+            });
+        }
+
+        // Notification system
+        function showNotificationToast(message, type = 'info', duration = 5000) {
+            const toast = document.createElement('div');
+            toast.className = `notification-toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <div class="toast-icon">
+                        <i class="fas ${getToastIcon(type)}"></i>
+                    </div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+
+            document.body.appendChild(toast);
+
+            // Auto-remove after duration
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, duration);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'fa-check-circle';
+                case 'error': return 'fa-exclamation-circle';
+                case 'warning': return 'fa-exclamation-triangle';
+                case 'message': return 'fa-comment';
+                default: return 'fa-info-circle';
+            }
+        }
+
+        // Live typing indicator (simulated)
+        function showTypingIndicator(conversationUserId) {
+            const messagesList = document.getElementById('messagesList');
+            if (!messagesList) return;
+
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'message received typing-indicator';
+            typingIndicator.id = 'typingIndicator';
+            typingIndicator.innerHTML = `
+                <div class="message-avatar">
+                    ${dataManager.getUserById(conversationUserId)?.firstName?.charAt(0) || 'U'}
+                </div>
+                <div class="message-content">
+                    <div class="message-bubble typing">
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            messagesList.appendChild(typingIndicator);
+            messagesList.scrollTop = messagesList.scrollHeight;
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+            }, 3000);
+        }
+
+        // Enhanced course progress tracking
+        function updateCourseProgress(courseId, lessonId) {
+            if (!currentUser) return;
+
+            const success = dataManager.completeLesson(currentUser.id, courseId, lessonId);
+            if (success) {
+                showNotificationToast('Lesson completed! Great progress!', 'success');
+
+                // Update UI
+                loadDashboardData();
+
+                // Check if course is completed
+                const student = dataManager.getStudent(currentUser.id);
+                if (student && student.progress[courseId]?.percentage === 100) {
+                    showNotificationToast('🎉 Congratulations! You completed the course!', 'success', 8000);
+                }
+            }
+        }
+
+        // Study streak tracking
+        function updateStudyStreak() {
+            if (!currentUser) return;
+
+            const today = new Date().toDateString();
+            const lastStudyDate = localStorage.getItem(`lastStudyDate_${currentUser.id}`);
+
+            if (lastStudyDate !== today) {
+                // Update study streak
+                let currentStreak = parseInt(localStorage.getItem(`studyStreak_${currentUser.id}`) || '0');
+
+                if (lastStudyDate === new Date(Date.now() - 86400000).toDateString()) {
+                    // Consecutive day
+                    currentStreak++;
+                } else {
+                    // Reset streak
+                    currentStreak = 1;
+                }
+
+                localStorage.setItem(`studyStreak_${currentUser.id}`, currentStreak.toString());
+                localStorage.setItem(`lastStudyDate_${currentUser.id}`, today);
+
+                // Show streak notification
+                if (currentStreak > 1) {
+                    showNotificationToast(`🔥 ${currentStreak} day study streak!`, 'success');
+                }
             }
         }
 
@@ -925,26 +1990,144 @@
                 }
             });
 
+            // Hide all sections first
+            const dashboardSection = document.getElementById('dashboardSection');
+
             switch(sectionName) {
                 case 'dashboard':
-                    // Already loaded
+                    dashboardSection.style.display = 'block';
                     break;
                 case 'courses':
-                    window.location.href = 'student-dashboard.html#courses';
+                    showCoursesSection();
+                    break;
+                case 'messages':
+                    showMessagesSection();
                     break;
                 case 'schedule':
-                    showSchedule();
+                    showScheduleSection();
                     break;
                 case 'progress':
-                    window.location.href = 'student-dashboard.html#progress';
-                    break;
-                case 'browse':
-                    window.location.href = 'student-dashboard.html#browse';
+                    showProgressSection();
                     break;
                 case 'certificates':
-                    window.location.href = 'student-dashboard.html#certificates';
+                    showCertificatesSection();
                     break;
             }
+        }
+
+        function showCoursesSection() {
+            const dashboardSection = document.getElementById('dashboardSection');
+            dashboardSection.innerHTML = `
+                <div class="section-header">
+                    <h1><i class="fas fa-book"></i> My Courses</h1>
+                    <p>Manage your enrolled courses and track your progress</p>
+                </div>
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be loaded here -->
+                </div>
+            `;
+            loadUserCourses();
+        }
+
+        function showMessagesSection() {
+            const dashboardSection = document.getElementById('dashboardSection');
+            dashboardSection.innerHTML = `
+                <div class="section-header">
+                    <h1><i class="fas fa-comments"></i> Messages</h1>
+                    <p>Connect with instructors and fellow students</p>
+                    <button class="btn-primary" onclick="openNewMessageModal()">
+                        <i class="fas fa-plus"></i> New Message
+                    </button>
+                </div>
+                <div class="messages-container">
+                    <div class="messages-sidebar">
+                        <div class="conversations-list" id="conversationsList">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="messages-main">
+                        <div class="no-conversation">
+                            <i class="fas fa-comments"></i>
+                            <h3>Select a conversation</h3>
+                            <p>Choose a conversation from the sidebar to start messaging</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            loadUserMessages();
+        }
+
+        function showScheduleSection() {
+            const dashboardSection = document.getElementById('dashboardSection');
+            dashboardSection.innerHTML = `
+                <div class="section-header">
+                    <h1><i class="fas fa-calendar"></i> Learning Schedule</h1>
+                    <p>Plan your learning time and track upcoming deadlines</p>
+                </div>
+                <div class="schedule-container">
+                    <div class="calendar-widget">
+                        <h3>This Week</h3>
+                        <div class="schedule-items">
+                            <div class="schedule-item">
+                                <div class="schedule-time">Today, 2:00 PM</div>
+                                <div class="schedule-title">JavaScript Fundamentals - Lesson 5</div>
+                                <div class="schedule-type">Live Session</div>
+                            </div>
+                            <div class="schedule-item">
+                                <div class="schedule-time">Tomorrow, 10:00 AM</div>
+                                <div class="schedule-title">React Project - Assignment Due</div>
+                                <div class="schedule-type">Assignment</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showProgressSection() {
+            const dashboardSection = document.getElementById('dashboardSection');
+            dashboardSection.innerHTML = `
+                <div class="section-header">
+                    <h1><i class="fas fa-chart-line"></i> Learning Progress</h1>
+                    <p>Track your achievements and learning milestones</p>
+                </div>
+                <div class="progress-overview">
+                    <div class="progress-stats">
+                        <div class="progress-stat">
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Overall Progress</div>
+                        </div>
+                        <div class="progress-stat">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Courses Completed</div>
+                        </div>
+                        <div class="progress-stat">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Hours Learned</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showCertificatesSection() {
+            const dashboardSection = document.getElementById('dashboardSection');
+            dashboardSection.innerHTML = `
+                <div class="section-header">
+                    <h1><i class="fas fa-certificate"></i> Certificates & Achievements</h1>
+                    <p>View your earned certificates and badges</p>
+                </div>
+                <div class="certificates-grid">
+                    <div class="certificate-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>JavaScript Fundamentals</h3>
+                        <p>Completed on March 15, 2024</p>
+                        <button class="btn-secondary">Download</button>
+                    </div>
+                </div>
+            `;
         }
 
         function showSchedule() {
@@ -956,7 +2139,37 @@
         }
 
         function showProfile() {
-            window.location.href = 'student-dashboard.html#profile';
+            alert('Profile management coming soon! This will allow you to edit your personal information, preferences, and learning goals.');
+        }
+
+        function showSettings() {
+            alert('Settings panel coming soon! This will include notification preferences, privacy settings, and account management.');
+        }
+
+        function showAchievements() {
+            alert('Achievements page coming soon! Track your learning milestones, badges, and certificates.');
+        }
+
+        function showHelp() {
+            alert('Help & Support coming soon! Access tutorials, FAQs, and contact support.');
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.user-profile')) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                auth.logout();
+            }
         }
 
         function continueCourse(courseId) {
@@ -990,14 +2203,361 @@
             }
         }
 
+        // Enhanced messaging functions
+        function loadUserMessages() {
+            const conversationsList = document.getElementById('conversationsList');
+            if (!conversationsList) return;
+
+            // Get real conversations from dataManager
+            const conversations = dataManager.getConversations(currentUser.id);
+
+            if (conversations.length === 0) {
+                conversationsList.innerHTML = `
+                    <div class="empty-conversations">
+                        <i class="fas fa-comments"></i>
+                        <h3>No conversations yet</h3>
+                        <p>Start a conversation with your instructors or fellow students</p>
+                        <button class="btn-primary" onclick="openNewMessageModal()">
+                            <i class="fas fa-plus"></i> Start Conversation
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            conversationsList.innerHTML = conversations.map(conv => {
+                const otherUser = dataManager.getUserById(conv.userId);
+                const userName = otherUser ? `${otherUser.firstName} ${otherUser.lastName}` : conv.userName;
+                const userRole = otherUser ? (otherUser.role === 'provider' ? 'Instructor' : 'Student') : 'User';
+                const avatar = otherUser ?
+                    `${otherUser.firstName.charAt(0)}${otherUser.lastName.charAt(0)}` :
+                    conv.userName.charAt(0);
+
+                const timeAgo = getTimeAgo(conv.lastMessage.timestamp);
+
+                return `
+                    <div class="conversation-item ${conv.unreadCount > 0 ? 'unread' : ''}" onclick="openConversation('${conv.userId}')">
+                        <div class="conversation-avatar">${avatar}</div>
+                        <div class="conversation-info">
+                            <div class="conversation-header">
+                                <span class="conversation-name">${userName}</span>
+                                <span class="conversation-role">${userRole}</span>
+                                ${conv.unreadCount > 0 ? `<span class="unread-badge">${conv.unreadCount}</span>` : ''}
+                            </div>
+                            <div class="conversation-preview">${conv.lastMessage.content}</div>
+                            <div class="conversation-time">${timeAgo}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const messageTime = new Date(timestamp);
+            const diffInMinutes = Math.floor((now - messageTime) / (1000 * 60));
+
+            if (diffInMinutes < 1) return 'Just now';
+            if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+
+            const diffInHours = Math.floor(diffInMinutes / 60);
+            if (diffInHours < 24) return `${diffInHours}h ago`;
+
+            const diffInDays = Math.floor(diffInHours / 24);
+            if (diffInDays < 7) return `${diffInDays}d ago`;
+
+            return messageTime.toLocaleDateString();
+        }
+
+        function loadUserCourses() {
+            const coursesGrid = document.getElementById('coursesGrid');
+            if (!coursesGrid) return;
+
+            // Get user's enrolled courses
+            const enrolledCourses = studentData ? studentData.enrolledCourses : [];
+            const allCourses = dataManager.getCourses();
+            const userCourses = allCourses.filter(course => enrolledCourses.includes(course.id));
+
+            if (userCourses.length === 0) {
+                coursesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-book-open"></i>
+                        <h3>No courses enrolled yet</h3>
+                        <p>Browse our course catalog to start learning</p>
+                        <button class="btn-primary" onclick="window.location.href='courses.html'">Browse Courses</button>
+                    </div>
+                `;
+                return;
+            }
+
+            coursesGrid.innerHTML = userCourses.map(course => {
+                const progress = studentData.progress[course.id] || { percentage: 0 };
+                return `
+                    <div class="course-card enrolled">
+                        <div class="course-image">
+                            <img src="${course.image || 'https://via.placeholder.com/300x200'}" alt="${course.title}">
+                            <div class="course-progress-overlay">
+                                <div class="progress-circle">
+                                    <span>${progress.percentage}%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3>${course.title}</h3>
+                            <p class="course-instructor">by ${course.instructor}</p>
+                            <div class="course-progress-bar">
+                                <div class="progress-fill" style="width: ${progress.percentage}%"></div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn-primary" onclick="continueCourse('${course.id}')">
+                                    ${progress.percentage > 0 ? 'Continue' : 'Start'} Learning
+                                </button>
+                                <button class="btn-secondary" onclick="viewCourseDetails('${course.id}')">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openConversation(otherUserId) {
+            const otherUser = dataManager.getUserById(otherUserId);
+            if (!otherUser) return;
+
+            const userName = `${otherUser.firstName} ${otherUser.lastName}`;
+            const userRole = otherUser.role === 'provider' ? 'Instructor' : 'Student';
+            const avatar = `${otherUser.firstName.charAt(0)}${otherUser.lastName.charAt(0)}`;
+
+            // Mark conversation as read
+            dataManager.markConversationAsRead(currentUser.id, otherUserId);
+
+            // Get conversation messages
+            const messages = dataManager.getConversation(currentUser.id, otherUserId);
+
+            const messagesMain = document.querySelector('.messages-main');
+            messagesMain.innerHTML = `
+                <div class="conversation-header">
+                    <div class="conversation-info">
+                        <div class="conversation-avatar">${avatar}</div>
+                        <div class="conversation-details">
+                            <h3>${userName}</h3>
+                            <span class="status ${userRole.toLowerCase()}">${userRole}</span>
+                        </div>
+                    </div>
+                    <div class="conversation-actions">
+                        <button class="btn-icon" title="Video Call" onclick="startVideoCall('${otherUserId}')">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="btn-icon" title="Voice Call" onclick="startVoiceCall('${otherUserId}')">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="btn-icon" title="More Options" onclick="showConversationOptions('${otherUserId}')">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="messages-list" id="messagesList">
+                    ${messages.map(msg => {
+                        const isCurrentUser = msg.senderId === currentUser.id;
+                        const messageAvatar = isCurrentUser ?
+                            `${currentUser.firstName.charAt(0)}${currentUser.lastName.charAt(0)}` :
+                            avatar;
+                        const timeAgo = getTimeAgo(msg.timestamp);
+
+                        return `
+                            <div class="message ${isCurrentUser ? 'sent' : 'received'}">
+                                ${!isCurrentUser ? `<div class="message-avatar">${messageAvatar}</div>` : ''}
+                                <div class="message-content">
+                                    <div class="message-bubble">${msg.content}</div>
+                                    <div class="message-time">${timeAgo}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="message-input-container">
+                    <div class="message-input">
+                        <input type="text" placeholder="Type your message..." id="messageInput"
+                               onkeypress="handleMessageKeyPress(event, '${otherUserId}')">
+                        <button class="btn-send" onclick="sendMessage('${otherUserId}')">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            // Scroll to bottom
+            const messagesList = document.getElementById('messagesList');
+            messagesList.scrollTop = messagesList.scrollHeight;
+
+            // Store current conversation
+            window.currentConversationUserId = otherUserId;
+
+            // Refresh conversations list to update unread counts
+            loadUserMessages();
+        }
+
+        function openNewMessageModal() {
+            // Create modal HTML
+            const modalHTML = `
+                <div class="modal-overlay" id="newMessageModal" onclick="closeNewMessageModal(event)">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-plus"></i> New Message</h3>
+                            <button class="modal-close" onclick="closeNewMessageModal()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="messageRecipient">Send to:</label>
+                                <select id="messageRecipient" class="form-control">
+                                    <option value="">Select recipient...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="messageContent">Message:</label>
+                                <textarea id="messageContent" class="form-control" rows="4"
+                                         placeholder="Type your message here..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-secondary" onclick="closeNewMessageModal()">Cancel</button>
+                            <button class="btn-primary" onclick="sendNewMessage()">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+            // Load available users
+            loadAvailableUsers();
+        }
+
+        function loadAvailableUsers() {
+            const recipientSelect = document.getElementById('messageRecipient');
+            if (!recipientSelect) return;
+
+            const allUsers = dataManager.getAllUsers();
+            const availableUsers = allUsers.filter(user => user.id !== currentUser.id);
+
+            recipientSelect.innerHTML = '<option value="">Select recipient...</option>' +
+                availableUsers.map(user => {
+                    const userName = `${user.firstName} ${user.lastName}`;
+                    const userRole = user.role === 'provider' ? 'Instructor' : 'Student';
+                    return `<option value="${user.id}">${userName} (${userRole})</option>`;
+                }).join('');
+        }
+
+        function sendNewMessage() {
+            const recipientId = document.getElementById('messageRecipient').value;
+            const content = document.getElementById('messageContent').value.trim();
+
+            if (!recipientId || !content) {
+                alert('Please select a recipient and enter a message.');
+                return;
+            }
+
+            const senderName = `${currentUser.firstName} ${currentUser.lastName}`;
+            const sentMessage = dataManager.sendMessage(currentUser.id, recipientId, content, senderName);
+
+            if (sentMessage) {
+                closeNewMessageModal();
+
+                // Switch to messages section and open the conversation
+                showSection('messages');
+                setTimeout(() => {
+                    openConversation(recipientId);
+                }, 100);
+            } else {
+                alert('Failed to send message. Please try again.');
+            }
+        }
+
+        function closeNewMessageModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+
+            const modal = document.getElementById('newMessageModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function sendMessage(otherUserId) {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+
+            if (!message || !otherUserId) return;
+
+            // Send message through dataManager
+            const senderName = `${currentUser.firstName} ${currentUser.lastName}`;
+            const sentMessage = dataManager.sendMessage(currentUser.id, otherUserId, message, senderName);
+
+            if (sentMessage) {
+                // Add message to UI
+                const messagesList = document.getElementById('messagesList');
+                const newMessage = document.createElement('div');
+                newMessage.className = 'message sent';
+                newMessage.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-bubble">${message}</div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                `;
+
+                messagesList.appendChild(newMessage);
+                messageInput.value = '';
+                messagesList.scrollTop = messagesList.scrollHeight;
+
+                // Refresh conversations list
+                loadUserMessages();
+            }
+        }
+
+        function handleMessageKeyPress(event, otherUserId) {
+            if (event.key === 'Enter') {
+                sendMessage(otherUserId);
+            }
+        }
+
+        function startVideoCall(userId) {
+            alert('Video calling feature coming soon! This will integrate with video conferencing tools.');
+        }
+
+        function startVoiceCall(userId) {
+            alert('Voice calling feature coming soon! This will enable audio communication.');
+        }
+
+        function showConversationOptions(userId) {
+            alert('Conversation options coming soon! This will include mute, block, and other settings.');
+        }
+
         // Search functionality
         document.getElementById('searchInput').addEventListener('input', function(e) {
             const searchTerm = e.target.value.toLowerCase();
             if (searchTerm.length > 2) {
-                // In a real app, this would search courses
-                console.log('Searching for:', searchTerm);
+                performSearch(searchTerm);
             }
         });
+
+        function performSearch(searchTerm) {
+            // Enhanced search functionality
+            const allCourses = dataManager.getCourses();
+            const searchResults = allCourses.filter(course =>
+                course.title.toLowerCase().includes(searchTerm) ||
+                course.description.toLowerCase().includes(searchTerm) ||
+                course.instructor.toLowerCase().includes(searchTerm)
+            );
+
+            console.log(`Found ${searchResults.length} courses matching "${searchTerm}"`);
+            // In a real app, this would update the UI with search results
+        }
     </script>
 </body>
 </html>

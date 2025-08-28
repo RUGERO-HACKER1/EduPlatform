@@ -229,7 +229,7 @@
         </div>
 
         <div class="login-form">
-            <a href="index-new.html" class="back-link">
+            <a href="index.html" class="back-link">
                 <i class="fas fa-arrow-left"></i> Back to Home
             </a>
 
@@ -346,37 +346,30 @@
         }
 
         function loginUser(user) {
-            // Store user session
-            localStorage.setItem('currentUser', JSON.stringify(user));
-            localStorage.setItem('userRole', user.role);
-            localStorage.setItem('isLoggedIn', 'true');
-            
-            // Show success message
-            document.getElementById('successMessage').style.display = 'block';
-            
-            // Redirect based on role
-            setTimeout(() => {
-                if (user.role === 'provider') {
-                    window.location.href = 'provider-dashboard.html';
-                } else {
-                    window.location.href = 'student-dashboard-new.html';
-                }
-            }, 1500);
+            // Use the auth.js system for proper authentication
+            if (auth.login(user)) {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+
+                // Redirect based on role
+                setTimeout(() => {
+                    auth.redirectToDashboard();
+                }, 1500);
+            } else {
+                // Show error message
+                document.getElementById('errorMessage').style.display = 'block';
+            }
         }
 
         // Check if user is already logged in
         document.addEventListener('DOMContentLoaded', function() {
-            const isLoggedIn = localStorage.getItem('isLoggedIn');
-            const userRole = localStorage.getItem('userRole');
-            
-            if (isLoggedIn === 'true' && userRole) {
-                if (userRole === 'provider') {
-                    window.location.href = 'provider-dashboard.html';
-                } else {
-                    window.location.href = 'student-dashboard-new.html';
-                }
+            if (auth.isLoggedIn) {
+                auth.redirectToDashboard();
             }
         });
     </script>
+    <script src="auth.js"></script>
+    <script src="data-manager.js"></script>
+    <script src="demo-setup.js"></script>
 </body>
 </html>

@@ -370,6 +370,97 @@ class DataManager {
         }
     }
 
+    // Enhanced messaging functions
+    markConversationAsRead(userId, otherUserId) {
+        const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+        let updated = false;
+
+        messages.forEach(msg => {
+            if (msg.senderId === otherUserId && msg.receiverId === userId && !msg.read) {
+                msg.read = true;
+                updated = true;
+            }
+        });
+
+        if (updated) {
+            localStorage.setItem('messages', JSON.stringify(messages));
+        }
+        return updated;
+    }
+
+    getConversations(userId) {
+        const messages = this.getMessages(userId);
+        const conversations = new Map();
+
+        messages.forEach(msg => {
+            const otherUserId = msg.senderId === userId ? msg.receiverId : msg.senderId;
+            const otherUserName = msg.senderId === userId ? 'Unknown' : msg.senderName;
+
+            if (!conversations.has(otherUserId) ||
+                new Date(msg.timestamp) > new Date(conversations.get(otherUserId).lastMessage.timestamp)) {
+
+                const unreadCount = messages.filter(m =>
+                    m.senderId === otherUserId &&
+                    m.receiverId === userId &&
+                    !m.read
+                ).length;
+
+                conversations.set(otherUserId, {
+                    userId: otherUserId,
+                    userName: otherUserName,
+                    lastMessage: msg,
+                    unreadCount: unreadCount
+                });
+            }
+        });
+
+        return Array.from(conversations.values())
+                   .sort((a, b) => new Date(b.lastMessage.timestamp) - new Date(a.lastMessage.timestamp));
+    }
+
+    // Enhanced user management for messaging
+    getAllUsers() {
+        const students = this.getStudents();
+        const providers = this.getProviders();
+
+        return [
+            ...students.map(s => ({...s, role: 'student'})),
+            ...providers.map(p => ({...p, role: 'provider'}))
+        ];
+    }
+
+    getUserById(userId) {
+        const allUsers = this.getAllUsers();
+        return allUsers.find(user => user.id === userId);
+    }
+
+    getUnreadNotificationCount(userId) {
+        const notifications = this.getNotifications(userId);
+        return notifications.filter(notif => !notif.read).length;
+    }
+
+    getUnreadMessageCount(userId) {
+        const messages = this.getMessages(userId);
+        return messages.filter(msg => msg.receiverId === userId && !msg.read).length;
+    }
+
+    markAllNotificationsAsRead(userId) {
+        const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+        let updated = false;
+
+        notifications.forEach(notif => {
+            if (notif.userId === userId && !notif.read) {
+                notif.read = true;
+                updated = true;
+            }
+        });
+
+        if (updated) {
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+        }
+        return updated;
+    }
+
     // Analytics
     getTeacherAnalytics(teacherId) {
         const courses = this.getCourses().filter(course => course.instructorId === teacherId);
